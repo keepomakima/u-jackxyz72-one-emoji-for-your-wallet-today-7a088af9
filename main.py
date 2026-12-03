@@ -19,16 +19,20 @@ import os
 EMOJI = "\u26b0\ufe0f"  # ⚰️ COFFIN — one emoji, 2 code points, 6 bytes UTF-8
 
 
+def write_entry(emoji: str, out_dir: str) -> None:
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(emoji)
+
+
 def main():
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters,
     # not only white space. One emoji, no trailing newline.
     assert EMOJI == "\u26b0\ufe0f", "entry must be exactly the coffin emoji"
     assert 1 <= len(EMOJI.encode("utf-8")) <= 280, "entry must be 1-280 chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(EMOJI)
+    write_entry(EMOJI, out_dir)
 
 
 if __name__ == "__main__":
